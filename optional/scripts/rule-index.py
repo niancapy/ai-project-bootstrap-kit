@@ -93,11 +93,11 @@ def main() -> int:
     rules = collect()
     if cmd == "write":
         INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
-        INDEX_PATH.write_text(render(rules), encoding="utf-8")
+        INDEX_PATH.write_text(render(rules), encoding="utf-8", newline="\n")
         print(f"Updated docs/rules/rule-index.md ({len(rules)} rules).")
         return 0
     if cmd == "check":
-        cur = INDEX_PATH.read_text(encoding="utf-8") if INDEX_PATH.exists() else ""
+        cur = INDEX_PATH.read_bytes().decode("utf-8").replace("\r\n", "\n") if INDEX_PATH.exists() else ""
         if cur != render(rules):
             print("docs/rules/rule-index.md out of date. Run: python3 scripts/rule-index.py write", file=sys.stderr)
             return 1

@@ -35,6 +35,10 @@ def main() -> None:
 
             subprocess.run([runner, f"scripts/{name}", "write"], cwd=repo, check=True)
             subprocess.run([runner, f"scripts/{name}", "check"], cwd=repo, check=True)
+            # Simulate Windows core.autocrlf=true checkout (CRLF) and confirm check still passes
+            idx = repo / "docs/rules/rule-index.md"
+            idx.write_bytes(idx.read_bytes().replace(b"\n", b"\r\n"))
+            subprocess.run([runner, f"scripts/{name}", "check"], cwd=repo, check=True)
             res = subprocess.run(
                 [runner, f"scripts/{name}", "for", "pkg/test_auth.py"],
                 cwd=repo,

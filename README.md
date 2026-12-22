@@ -1,8 +1,8 @@
 # ai-project-bootstrap-kit（`orca` 特化分支）
 
 > 本分支是 [`main`](https://github.com/niancapy/ai-project-bootstrap-kit/tree/main) 的 **Orca 特化应用版本**。
-> - **通用改进**（适用于任意 Agent/平台）：统一在 `main` 维护，再同步合入本分支。
-> - **Orca 特化约定**（Antigravity 主控 + Codex Worker + Worktree 并行 + 共享反馈群闭环）：仅在本 `orca` 分支维护。
+> - **反馈落地流程**：共享群「脚手架使用」的实战反馈统一**先写入本 `orca` 分支**并同步各项目负责人。
+> - **向上抽象回流**：其中可抽象为工具无关、通用的改进，再提炼维护进 `main` 分支。
 
 ## 快速开始（Orca 项目 Bot）
 

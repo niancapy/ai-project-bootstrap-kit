@@ -20,15 +20,16 @@
 - 改动接口、模块边界、数据结构或失败语义时，同提交更新对应文档。
 - **遇以下情况先停下问人再动手**：改公开 API/数据 Schema、新增外部依赖、需求存在高代价二义性、连续 2 轮修同一报错未定位根因。
 
-## 工作流
-1. 动手前扫 `LESSONS.md`；跨模块大改动先看 `docs/architecture/invariants.md`。
-2. 简单方案直接在对话对齐；需落盘或跨窗口交接的方案写到 `docs/plans/YYYY-MM-DD-<topic>.md`（模板见 `docs/plans/TEMPLATE.md`，完成后删除或归档，不误提交临时草稿）。
-3. 保持改动聚焦并实跑验证，交付时给 Before/After 与实跑输出；多分支并行时实现分支不直接改 `LESSONS.md`（防冲突），改在汇报附系统性踩坑证据。
-4. 跨模块/高风险改动合入主分支前，必须由独立干净上下文按 `REVIEW.md` 做 P0/P1 审阅；每轮修复或阶段合入收口时统一把系统性踩坑落盘 `LESSONS.md`（进阶版执行 `compound-lessons`），满 `Seen ≥ 3×` 或 P0 晋升为自动检查或 `invariants.md`。
+## Orca 协作工作流（详情见 `docs/rules/orca-orchestration.md`）
+1. **主控（Antigravity）**：需求对齐、扫 `LESSONS.md` 与 `invariants.md`、拆分零重叠文件边界任务；需落盘方案写到 `docs/plans/YYYY-MM-DD-<topic>.md`（模板 `docs/plans/TEMPLATE.md`，完成后清理）。
+2. **施工（Codex Worker）**：在独立 `worktree` 编码并实跑验证，交付 Before/After、验证输出与系统性踩坑证据；并行实现 Worker 不直接改 `LESSONS.md`。
+3. **盲审（独立 Review Worker）**：跨模块/高风险改动合入 `main` 前，另起干净上下文按 `REVIEW.md` 做 P0/P1 审阅。
+4. **收口复盘**：每轮修复或阶段合入收口由主控统一落盘 `LESSONS.md`（进阶版跑 `compound-lessons`），满 `Seen ≥ 3×` 或 P0 晋升门禁或 `invariants.md`，并检查收紧验证命令。
 
 ## 按需查阅（命中再读，勿全量加载）
 - 近期错题：`LESSONS.md`
 - 架构不变量：`docs/architecture/invariants.md`
+- Orca 多 Worker 协作契约：`docs/rules/orca-orchestration.md`
 - 测试规范：`docs/rules/test-standards.md`
 - 方案/交接模板：`docs/plans/TEMPLATE.md`
 - 审阅口径：`REVIEW.md`

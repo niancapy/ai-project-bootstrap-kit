@@ -2,7 +2,7 @@ name: Verify Kit
 
 on:
   push:
-    branches: [main]
+    branches: [main, orca]
   pull_request:
 
 jobs:

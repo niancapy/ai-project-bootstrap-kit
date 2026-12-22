@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-test for ai-project-bootstrap-kit templates and zero-dep rule routers."""
+"""Self-test for ai-project-bootstrap-kit (orca specialized branch)."""
 
 import shutil
 import subprocess
@@ -14,13 +14,10 @@ def main() -> None:
     lines = agents.read_text(encoding="utf-8").splitlines()
     assert len(lines) <= 60, f"templates/AGENTS.md must stay <= 60 lines (got {len(lines)})"
 
-    for p in list((ROOT / "templates").rglob("*")) + [ROOT / "BOOTSTRAP_PROMPT.md"]:
-        if p.is_file():
-            lower = p.read_text(encoding="utf-8").lower()
-            for word in ("orca", "antigravity", "codex", "worktree"):
-                assert word not in lower, f"Platform-specific word '{word}' found in {p.relative_to(ROOT)}"
+    orca_rule = ROOT / "templates/docs/rules/orca-orchestration.md"
+    assert orca_rule.is_file(), "Missing templates/docs/rules/orca-orchestration.md on orca branch"
 
-    with tempfile.TemporaryDirectory(prefix="bootstrap-kit-verify-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="bootstrap-kit-orca-verify-") as tmp:
         for label, script_rel, runner in [
             ("node", "optional/scripts/rule-index.mjs", "node"),
             ("python3", "optional/scripts/rule-index.py", "python3"),
@@ -35,16 +32,26 @@ def main() -> None:
 
             subprocess.run([runner, f"scripts/{name}", "write"], cwd=repo, check=True)
             subprocess.run([runner, f"scripts/{name}", "check"], cwd=repo, check=True)
-            res = subprocess.run(
+
+            res_test = subprocess.run(
                 [runner, f"scripts/{name}", "for", "pkg/test_auth.py"],
                 cwd=repo,
                 check=True,
                 capture_output=True,
                 text=True,
             )
-            assert "docs/rules/test-standards.md" in res.stdout, f"{label} router failed to match test-standards.md"
+            assert "docs/rules/test-standards.md" in res_test.stdout
 
-    print(f"ALL CHECKS PASSED (templates/AGENTS.md={len(lines)} lines, node + python3 routers verified)")
+            res_orca = subprocess.run(
+                [runner, f"scripts/{name}", "for", "AGENTS.md"],
+                cwd=repo,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            assert "docs/rules/orca-orchestration.md" in res_orca.stdout, f"{label} failed to match orca-orchestration.md"
+
+    print(f"ALL ORCA BRANCH CHECKS PASSED (templates/AGENTS.md={len(lines)} lines, node + python3 routers verified)")
 
 
 if __name__ == "__main__":

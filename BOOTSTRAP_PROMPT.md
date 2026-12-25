@@ -11,13 +11,13 @@
 - 读取构建/配置清单（`package.json`、`pyproject.toml`、`go.mod`、`Cargo.toml`、`Makefile`、CI 配置等）与顶层目录。
 - 提取真实运行环境前提（运行时版本、包管理器/虚拟环境、本地依赖）与可执行检查、类型、测试命令（不编造不存在的命令）。
 - 入口文件收口：
-  - 默认落盘 `AGENTS.md`（Antigravity 与 Codex 均原生读取）+ `CLAUDE.md`（`@AGENTS.md`）；
-  - 若仓库已有 `GEMINI.md`，将其有效规则合并入 `AGENTS.md` 后删除或改为薄指针，避免 Antigravity 双份加载冲突。
+  - 全仓统一仅使用 `AGENTS.md`（Antigravity 与 Codex 均原生读取），**禁止保留 `CLAUDE.md`**；
+  - 若目标仓库已存在 `CLAUDE.md` 或 `GEMINI.md`，先将其有效规则合并入 `AGENTS.md`，随后**删除 `CLAUDE.md`**（`GEMINI.md` 同步删除或改为薄指针），并清理文档/脚本中对 `CLAUDE.md` 的冗余引用。
 
 ## 3. 按档位落盘
 - **默认精简版**：
   - `AGENTS.md`（从 `templates/AGENTS.md` 定制，**≤60 行**）
-  - `CLAUDE.md`（`@AGENTS.md`）
+  - `LICENSE`（MITNC-1.1，从 `templates/LICENSE` 复制；若已有旧协议按主人要求替换为 MITNC-1.1 并同步包清单协议字段）
   - `LESSONS.md`
   - `REVIEW.md`（按本仓技术栈微调红线）
   - `docs/architecture/invariants.md`

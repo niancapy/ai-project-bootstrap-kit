@@ -21,3 +21,8 @@
 ```bash
 python3 scripts/verify.py
 ```
+
+## 协议与入口约定
+
+- 协议统一采用 [MITNC-1.1（MIT + No Capture License）](https://github.com/the-shop/mitnc)（见 [`LICENSE`](LICENSE) 与 `templates/LICENSE`）。
+- 仓库入口统一为 `AGENTS.md`，不保留 `CLAUDE.md`。

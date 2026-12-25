@@ -1,6 +1,6 @@
 # ai-project-bootstrap-kit
 
-一套**工具无关、极简起步、痛点驱动演进**的 AI 研发项目脚手架启动包，适用于任意 Coding Agent（Claude Code、Codex、Cursor、Windsurf、OpenCode、Antigravity、GitHub Copilot、Gemini CLI 等），单 Agent 或多分支并行皆适用。
+一套**工具无关、极简起步、痛点驱动演进**的 AI 研发项目脚手架启动包，适用于任意 Coding Agent（Codex、Cursor、Windsurf、OpenCode、Antigravity、GitHub Copilot、Gemini CLI 等），单 Agent 或多分支并行皆适用。
 
 核心原则：**冷启动极瘦（`AGENTS.md` ≤ 60 行）+ 按需查文档 + 错题 3 次晋升门禁**。
 
@@ -27,7 +27,7 @@
 ├── BOOTSTRAP_PROMPT.md                     # 给任意 Agent 执行的 5 步初始化 SOP
 ├── templates/
 │   ├── AGENTS.md                           # 总入口地图（34 行，环境/验证/克制/红线/并行分工/路由）
-│   ├── CLAUDE.md                           # 薄指针（@AGENTS.md）
+│   ├── LICENSE                             # MITNC-1.1 协议模板（the-shop/mitnc）
 │   ├── LESSONS.md                          # 活跃错题本（≤20 条，Seen ≥ 3× 或 P0 晋升毕业）
 │   ├── REVIEW.md                           # 独立审阅口径（P0/P1/P2 降噪，不重复 CI 机械项）
 │   ├── docs/
@@ -51,3 +51,7 @@
 ```bash
 python3 scripts/verify.py
 ```
+
+## 协议
+
+本项目采用 [MITNC-1.1（MIT + No Capture License）](https://github.com/the-shop/mitnc)，完整条款见根目录 [`LICENSE`](LICENSE)。

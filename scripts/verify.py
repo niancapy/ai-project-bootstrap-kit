@@ -13,6 +13,11 @@ def main() -> None:
     agents = ROOT / "templates/AGENTS.md"
     lines = agents.read_text(encoding="utf-8").splitlines()
     assert len(lines) <= 60, f"templates/AGENTS.md must stay <= 60 lines (got {len(lines)})"
+    assert not (ROOT / "templates/CLAUDE.md").exists(), "templates/CLAUDE.md must not exist"
+    for lic_rel in ("LICENSE", "templates/LICENSE"):
+        lic_text = (ROOT / lic_rel).read_text(encoding="utf-8")
+        assert "LicenseRef-MITNC-1.1" in lic_text, f"{lic_rel} must use MITNC-1.1"
+        assert "Copyright (c) 2026 Nian" in lic_text, f"{lic_rel} must carry owner copyright"
 
     for p in list((ROOT / "templates").rglob("*")) + [ROOT / "BOOTSTRAP_PROMPT.md"]:
         if p.is_file():
